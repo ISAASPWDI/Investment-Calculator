@@ -2,24 +2,29 @@ import { Component, signal } from '@angular/core';
 import { HeaderComponent } from './header/header';
 import { UserInputComponent } from './user-input/user-input';
 
-import { getInvestmentResults } from '../investment-results';
-import { InvestmentResults } from './investment-results/investment-results';
+import { getInvestmentResults, InvestmentInputValues, InvestmentResultsInterface } from '../investment-results';
+import { InvestmentResults } from "./investment-results/investment-results";
 
 @Component({
   selector: 'app-root',
-  imports: [HeaderComponent, UserInputComponent],
+  imports: [HeaderComponent, UserInputComponent, InvestmentResults],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class AppComponent {
   title = signal('Investment Calculator');
-  investmentResults!: InvestmentResults;
-  onCalculate(initialValue: number, annualValue: number, expectedValue: number, duration: number){
-    this.investmentResults = getInvestmentResults(initialValue, annualValue, expectedValue, duration);
+  investmentResults!: InvestmentResultsInterface[];
+
+
+
+  onCalculate(inputValues: InvestmentInputValues) {
+    console.log(inputValues.duration);
+
+    this.investmentResults = getInvestmentResults(inputValues);
     console.log(this.investmentResults);
-    
+
   }
-  get values(){
+  get values() {
     return this.investmentResults;
   }
 }

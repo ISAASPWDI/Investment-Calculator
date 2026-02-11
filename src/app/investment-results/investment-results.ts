@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
+import { InvestmentResultsInterface } from '../../investment-results';
 
 @Component({
   selector: 'app-investment-results',
@@ -7,5 +8,7 @@ import { Component } from '@angular/core';
   styleUrl: './investment-results.css',
 })
 export class InvestmentResults {
+  
 
+  @Input() investmentResults!: InvestmentResultsInterface[];
 }

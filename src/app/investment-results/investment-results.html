@@ -1,1 +1,15 @@
-<p>investment-results works!</p>
+<table>
+  <thead></thead>
+
+  <tbody>
+    @for (item of investmentResults; track $index) {
+      <tr>
+        <td>{{ item.year }}</td>
+        <td>${{ item.investmentValue.toFixed(2) }}</td>
+        <td>${{ item.interest.toFixed(2) }}</td>
+        <td>${{ item.totalInterest.toFixed(2)}}</td>
+        <td>${{ item.investedCapital.toFixed(2)}}</td>
+      </tr>
+    }
+  </tbody>
+</table>

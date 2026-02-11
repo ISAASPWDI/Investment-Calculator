@@ -1,8 +1,8 @@
-<form (ngSubmit)="onCalculate" action="">
+<form (ngSubmit)="onCalculate()">
   <div class="input-group">
     <p>
       <label for="initial-investment">Initial Investment</label>
-      <input type="number" id="initial-investment" name="initialInvestment" [(ngModel)]="initialInvestment" />
+      <input type="number" id="initial-investment" name="initialInvestment" [(ngModel)]="initialInvestment" required/>
     </p>
     <p>
       <label for="annual-investment">Annual Investment</label>

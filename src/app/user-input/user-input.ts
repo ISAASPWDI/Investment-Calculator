@@ -1,13 +1,6 @@
 import { Component, EventEmitter, inject, NgModule, Output } from '@angular/core';
-import { FormsModule, NgModel } from '@angular/forms';
-import { InvestmentResults } from "../investment-results/investment-results";
-
-interface InvestmentModel {
-  initialInvestment: number;
-  annualInvestment: number;
-  expectedReturn: number;
-  duration: number;
-}
+import { FormsModule } from '@angular/forms';
+import { InvestmentInputValues } from '../../investment-results';
 
 @Component({
   selector: 'app-user-input',
@@ -17,15 +10,20 @@ interface InvestmentModel {
   styleUrl: './user-input.css',
 })
 export class UserInputComponent {
-  @Output() calculate = new EventEmitter<InvestmentModel>();
-  initialInvestment=0;
-  annualInvestment=0;
-  expectedReturn=0;
-  duration = 0;
-  // investmentModel!: InvestmentModel;
-  
-  get onCalculate(){
-    this.calculate.emit();
+  @Output() calculate = new EventEmitter<InvestmentInputValues>();
+  initialInvestment = 10000;
+  annualInvestment = 100;
+  expectedReturn = 6;
+  duration = 12;
+
+
+  onCalculate() {
+    this.calculate.emit({
+      initialValue: this.initialInvestment,
+      annualValue: this.annualInvestment,
+      expectedValue: this.expectedReturn,
+      duration: this.duration
+    });
     console.log("valor enviado ?");
     return 0;
   }

@@ -1,42 +1,40 @@
-interface InvestmentResults{
-    year: number[];
-    investmentValue: number[]
-    interest: number[];
-    totalInterest: number[];
-    investedCapital: number[];
+export interface InvestmentResultsInterface {
+    year: number;
+    investmentValue: number
+    interest: number
+    totalInterest: number
+    investedCapital: number
+}
+export interface InvestmentInputValues {
+    initialValue: number;
+    annualValue: number;
+    expectedValue: number;
+    duration: number;
 }
 
-export function getInvestmentResults(initialValue: number, annualValue: number, expectedValue: number, duration: number) :  InvestmentResults{
-    let valueForResults: InvestmentResults = {
-        year: [],
-        investmentValue: [],
-        interest: [],
-        totalInterest: [],
-        investedCapital: []
-    };
+export function getInvestmentResults(inputValues: InvestmentInputValues): InvestmentResultsInterface[] {
+    const { initialValue, annualValue, expectedValue, duration } = inputValues;
+    let valueForResults: InvestmentResultsInterface[] = [];
+    let investmentValue = initialValue;
     let investedCapital = initialValue;
     let totalInterest = 0;
 
-    for ( let i = 1; i <= duration; i++) {
-        let interest =  investedCapital * ( expectedValue / 100 );
-        let investmentValue = investedCapital + annualValue + interest;
+    for (let i = 1; i <= duration; i++) {
+        const interestEarnedInYear = investmentValue * (expectedValue / 100);
+
+        investmentValue += interestEarnedInYear + annualValue;
+
         investedCapital += annualValue;
-        totalInterest +=  interest
-        let accumulativeInterest = investmentValue * ( expectedValue / 100 ) 
+        totalInterest += interestEarnedInYear;
 
-
-        valueForResults.year.push(i);
-        valueForResults.investmentValue.push(investmentValue);
-        valueForResults.interest.push(accumulativeInterest);
-        valueForResults.totalInterest.push(totalInterest);
-        valueForResults.investedCapital.push(investedCapital);
+        valueForResults.push({
+            year: i,
+            investmentValue: investmentValue,
+            interest: interestEarnedInYear,
+            totalInterest: totalInterest,
+            investedCapital: investedCapital
+        });
     }
 
-return {
-    year: valueForResults.year,
-    investmentValue: valueForResults.investmentValue,
-    interest: valueForResults.interest,
-    totalInterest: valueForResults.totalInterest,
-    investedCapital: valueForResults.investedCapital
-};
+    return valueForResults;
 }

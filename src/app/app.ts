@@ -2,8 +2,9 @@ import { Component, signal } from '@angular/core';
 import { HeaderComponent } from './header/header';
 import { UserInputComponent } from './user-input/user-input';
 
-import { getInvestmentResults, InvestmentInputValues, InvestmentResultsInterface } from '../investment-results';
+import { getInvestmentResults } from '../investment-results';
 import { InvestmentResults } from "./investment-results/investment-results";
+import { InvestmentInputValues, InvestmentResultsInterface } from './investment.model';
 
 @Component({
   selector: 'app-root',

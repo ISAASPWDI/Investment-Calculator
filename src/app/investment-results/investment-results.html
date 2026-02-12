@@ -1,15 +1,27 @@
-<table>
-  <thead></thead>
-
-  <tbody>
-    @for (item of investmentResults; track $index) {
+@if (!investmentResults) {
+  <p>Please enter some values and press "Calculate"</p>
+} @else {
+  <table>
+    <thead>
       <tr>
-        <td>{{ item.year }}</td>
-        <td>${{ item.investmentValue.toFixed(2) }}</td>
-        <td>${{ item.interest.toFixed(2) }}</td>
-        <td>${{ item.totalInterest.toFixed(2)}}</td>
-        <td>${{ item.investedCapital.toFixed(2)}}</td>
+        <th>Year</th>
+        <th>Investment Value</th>
+        <th>Interest ( year )</th>
+        <th>Total Interest</th>
+        <th>Invested Capital</th>
       </tr>
-    }
-  </tbody>
-</table>
+    </thead>
+
+    <tbody>
+      @for (item of investmentResults; track item.year) {
+        <tr>
+          <td>{{ item.year }}</td>
+          <td>{{ item.investmentValue | currency}}</td>
+          <td>{{ item.interest | currency}}</td>
+          <td>{{ item.totalInterest | currency}}</td>
+          <td>{{ item.investedCapital | currency}}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}

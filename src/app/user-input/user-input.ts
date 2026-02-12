@@ -1,6 +1,6 @@
 import { Component, EventEmitter, inject, NgModule, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { InvestmentInputValues } from '../../investment-results';
+import { InvestmentInputValues } from '../investment.model';
 
 @Component({
   selector: 'app-user-input',
@@ -25,6 +25,15 @@ export class UserInputComponent {
       duration: this.duration
     });
     console.log("valor enviado ?");
-    return 0;
+    this.cleanForm();
+    console.log("valor limpiado");
+    
+  }
+
+  cleanForm() {
+    this.initialInvestment = 0;
+    this.annualInvestment = 0;
+    this.expectedReturn = 0;
+    this.duration = 0;
   }
 }
